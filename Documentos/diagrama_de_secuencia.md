@@ -1,33 +1,46 @@
+```mermaid
 sequenceDiagram
     autonumber
-    actor Comprador
-    participant frmCatalogo as <<boundary>> frmCatalogo
-    participant ctrlProcesar as <<control>> ctrlCURegistrarCompra
-    participant carrito as <<entity>> Carrito
-    participant pasarela as <<entity>> PasarelaPago
+    actor C as Comprador
+    participant V as :VistaCarrito (Boundary)
+    participant CP as :ControladorPedido (Control)
+    participant P as :Producto (Entity)
+    participant Ped as :Pedido (Entity)
+    participant Pago as :PasarelaPago
 
-    Comprador->>frmCatalogo: 1.0 seleccionarProducto(idProducto)
-    activate frmCatalogo
-    frmCatalogo->>ctrlProcesar: 1.1 aniadirAlCarrito(idProducto)
-    activate ctrlProcesar
+    C->>V: Presiona "Realizar Pago Seguro"
+    activate V
     
-    ctrlProcesar->>carrito: 1.2 stockDisponible = verificarStock(idProducto):bool
-    activate carrito
-    carrito-->>ctrlProcesar: 
-    deactivate carrito
-
-    ctrlProcesar->>carrito: 1.3 totalCalculado = calcularSubtotal():float
-    activate carrito
-    carrito-->>ctrlProcesar: 
-    deactivate carrito
-
-    ctrlProcesar->>pasarela: 1.4 transaccionValida = procesarPagoSeguro(datosPago):bool
-    activate pasarela
-    pasarela-->>ctrlProcesar: 
-    deactivate pasarela
-
-    ctrlProcesar->>frmCatalogo: 1.5 mostrarComprobante(detallePedido)
-    deactivate ctrlProcesar
+    V->>CP: procesarCompra(idComprador, carrito)
+    activate CP
     
-    frmCatalogo-->>Comprador: 1.6 renderizarVistaExito()
-    deactivate frmCatalogo
+    CP->>P: verificarStock(items)
+    activate P
+    P-->>CP: Stock disponible confirmado
+    deactivate P
+    
+    CP->>Ped: registrarPedido(idComprador, items)
+    activate Ped
+    Ped-->>CP: Pedido generado (Estado: Pendiente)
+    deactivate Ped
+    
+    CP->>Pago: iniciarTransaccion(total, datosTarjeta)
+    activate Pago
+    Pago-->>CP: Transacción aprobada
+    deactivate Pago
+    
+    CP->>Ped: actualizarEstado("Pagado")
+    activate Ped
+    Ped-->>CP: Estado actualizado correctamente
+    deactivate Ped
+    
+    CP->>P: descontarStock(items)
+    activate P
+    P-->>CP: Stock actualizado
+    deactivate P
+    
+    CP-->>V: retornarConfirmacion(comprobante)
+    deactivate CP
+    
+    V-->>C: Muestra mensaje de "Compra Exitosa"
+    deactivate V
