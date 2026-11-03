@@ -1,51 +1,67 @@
+```mermaid
 classDiagram
     class Usuario {
-        +int idUsuario
-        +String nombre
-        +String email
-        +String password
-        +String tipoUsuario
-        +registrar()
-        +login()
+        -int id
+        -String nombre
+        -String correo
+        -String contrasena
+        +iniciarSesion()
+        +cerrarSesion()
+    }
+
+    class Artesano {
+        -String regionOrigen
+        -String ruc
+        +configurarTienda()
+        +monitorearVentas()
+    }
+
+    class Comprador {
+        -String direccionEnvio
+        -String telefono
+        +gestionarCarrito()
+        +realizarPago()
     }
 
     class Tienda {
-        +int idTienda
-        +String nombreTienda
-        +String descripcion
-        +String region
-        +actualizarTienda()
+        -int idTienda
+        -String nombreTienda
+        -String descripcion
+        +personalizarPerfil()
     }
 
     class Producto {
-        +int idProducto
-        +String titulo
-        +String descripcion
-        +float precio
-        +String categoria
-        +String region
-        +crearProducto()
-        +editarProducto()
+        -int idProducto
+        -String nombre
+        -float precio
+        -int stock
+        -String categoria
+        +modificarStock()
     }
 
     class Pedido {
-        +int idPedido
-        +Date fecha
-        +float total
-        +String estado
+        -int idPedido
+        -Date fecha
+        -float total
+        -String estado
         +procesarPago()
     }
 
-    class Reseña {
-        +int idReseña
-        +int calificacion
-        +String comentario
-        +crearReseña()
+    class Valoracion {
+        -int idValoracion
+        -int estrellas
+        -String comentario
+        +publicarResena()
     }
 
-    Usuario "1" -- "0..1" Tienda : posee >
-    Tienda "1" --> "*" Producto : publica >
-    Usuario "1" --> "*" Pedido : realiza >
-    Pedido "*" --> "*" Producto : contiene >
-    Usuario "1" --> "*" Reseña : escribe >
-    Producto "1" --> "*" Reseña : recibe >
+    %% Relaciones de Herencia
+    Usuario <|-- Artesano
+    Usuario <|-- Comprador
+
+    %% Relaciones de Composición y Asociación con multiplicidad
+    Artesano "1" *-- "1" Tienda
+    Tienda "1" *-- "0..*" Producto
+    Comprador "1" *-- "0..*" Pedido
+    Pedido "1" *-- "1..*" Producto
+    Comprador "1" --> "0..*" Valoracion
+    Producto "1" --> "0..*" Valoracion
