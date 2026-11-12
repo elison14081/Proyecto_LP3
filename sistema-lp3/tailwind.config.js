@@ -14,6 +14,17 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                brand: {
+                    primary: 'var(--color-primary)',
+                    secondary: 'var(--color-secondary)',
+                    accent: 'var(--color-accent)',
+                    bg: 'var(--color-background)',
+                    text: 'var(--color-text)',
+                    surface: 'var(--color-surface)',
+                    border: 'var(--color-border)',
+                },
+            },
         },
     },
 
