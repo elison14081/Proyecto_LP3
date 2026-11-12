@@ -7,7 +7,7 @@
 
     <div class="max-w-xl mx-auto bg-white p-5 rounded border border-gray-200 shadow-sm">
         <h3 class="font-semibold text-sm mb-2" style="color: var(--color-primary);">Solicitud de Pedido</h3>
-        <p class="text-xs text-gray-500 mb-4">Formulario con validacion y directiva CSRF (sin guardar en base de datos).</p>
+        <p class="text-xs text-gray-500 mb-4">Ingrese los datos para realizar un nuevo pedido de artesanias.</p>
 
         @if ($errors->any())
             <div class="mb-4 p-3 rounded bg-red-100 border border-red-300 text-red-700 text-xs">

@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Ocultar elementos hidden */
+input[type="hidden"], [type="hidden"], [hidden] {
+    display: none !important;
+}
+
 /* Variables CSS para paleta de colores del sistema */
 :root {
     --color-primary: #2c3e50;

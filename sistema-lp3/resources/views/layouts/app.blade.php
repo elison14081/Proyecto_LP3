@@ -38,7 +38,7 @@
         </div>
 
         <footer class="bg-white border-t border-gray-200 py-3 text-center text-xs text-gray-500">
-            <p>Proyecto LP3 - Hito 1 - UDH 2026</p>
+            <p>Marketplace de Productos Artesanales</p>
         </footer>
     </body>
 </html>

@@ -7,7 +7,7 @@
 
     <div class="bg-white p-5 rounded border border-gray-200 shadow-sm">
         <h3 class="font-semibold text-sm mb-2" style="color: var(--color-primary);">Historial de Pedidos de Ejemplo</h3>
-        <p class="text-xs text-gray-500 mb-4">Datos estaticos cargados desde el controlador para el Hito 1.</p>
+        <p class="text-xs text-gray-500 mb-4">Historial de pedidos realizados en la tienda.</p>
 
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-gray-200 text-sm">
