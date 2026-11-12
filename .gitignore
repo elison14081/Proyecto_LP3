@@ -1,0 +1,33 @@
+# Archivos de entorno y configuracion local
+.env
+.env.backup
+.env.production
+sistema-lp3/.env
+sistema-lp3/.env.backup
+sistema-lp3/.env.production
+
+# Dependencias
+/vendor/
+/node_modules/
+sistema-lp3/vendor/
+sistema-lp3/node_modules/
+
+# Bases de datos locales SQLite
+*.sqlite
+*.sqlite-journal
+sistema-lp3/database/*.sqlite
+sistema-lp3/database/*.sqlite-journal
+
+# Logs y temporales
+*.log
+sistema-lp3/storage/logs/*.log
+sistema-lp3/storage/framework/cache/data/*
+sistema-lp3/storage/framework/sessions/*
+sistema-lp3/storage/framework/views/*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
