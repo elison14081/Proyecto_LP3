@@ -1,4 +1,6 @@
 <x-guest-layout>
+    <h2 class="text-lg font-bold mb-4 text-center" style="color: var(--color-primary);">Crear Cuenta</h2>
+
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
@@ -30,12 +32,12 @@
             <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md" href="{{ route('login') }}">
+        <div class="flex items-center justify-between mt-4">
+            <a class="underline text-xs text-gray-600 hover:text-gray-900" href="{{ route('login') }}">
                 Ya tienes cuenta? Iniciar sesion
             </a>
 
-            <button type="submit" class="btn-primary-custom ms-4 text-sm">
+            <button type="submit" class="btn-primary-custom text-sm">
                 Registrarse
             </button>
         </div>

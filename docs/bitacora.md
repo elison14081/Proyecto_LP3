@@ -1,19 +1,17 @@
-# Bitacora de Desarrollo - Hito 1
+# Bitacora de Desarrollo
 
-Proyecto: Marketplace de Productos Artesanales
-Curso: Lenguaje de Programacion III
-Docente: Mg. Omar Sulca Correa
+Registro de actividades y sesiones de trabajo del proyecto.
 
 ---
 
-## Registro de Sesiones de Trabajo
+## Registro de Sesiones
 
-| Fecha | Actividad realizada | Responsable | Dificultades y solucion |
-|---|---|---|---|
-| 2026-10-28 | Definicion de requerimientos funcionales y actores del sistema. | Elison Vargas Muñoz | Dificultad: Precisar el alcance para la primera entrega. Solucion: Se limito a la base funcional del hito 1. |
-| 2026-11-01 | Elaboracion de casos de uso y diagramas del sistema. | Elison Vargas Muñoz | Dificultad: Ordenar las relaciones de clases. Solucion: Se realizaron diagramas simples y claros. |
-| 2026-11-05 | Instalacion de Laravel 11 con starter kit Laravel Breeze para el sistema de autenticacion. | Elison Vargas Muñoz | Dificultad: Configuracion del entorno inicial. Solucion: Se compilaron dependencias con Composer y Vite. |
-| 2026-11-08 | Definicion de la propuesta de colores del branding y aplicacion de variables CSS en el layout. | Elison Vargas Muñoz | Dificultad: Evitar colores fijos en las vistas. Solucion: Se declararon variables en app.css. |
-| 2026-11-10 | Agregado de campo role en migracion de usuarios, seeder con credenciales de prueba y middleware CheckRole. | Elison Vargas Muñoz | Dificultad: Bloqueo de rutas privadas segun el tipo de usuario. Solucion: Se programo el middleware para devolver error 403. |
-| 2026-11-11 | Creacion de AdminController y ClienteController con datos estaticos y vistas Blade (tablas y formularios). | Elison Vargas Muñoz | Dificultad: Mostrar datos sin consultar la base de datos. Solucion: Se pasaron arreglos PHP estaticos desde el controlador. |
-| 2026-11-12 | Correcciones de diseno simple y minimalista, ejecucion de pruebas y captura de evidencias del hito 1. | Elison Vargas Muñoz | Dificultad: Adecuar el diseno a un formato sobrio de avance estudiantil. Solucion: Se simplificaron las vistas y se generaron las capturas requeridas. |
+| Fecha | Actividad realizada | Dificultades y solucion |
+|---|---|---|
+| 2026-10-28 | Analisis de requerimientos funcionales y definicion de los tipos de usuario. | Dificultad: Delimitar el alcance inicial del sistema. Solucion: Se definieron las funciones esenciales para la primera entrega. |
+| 2026-11-01 | Elaboracion del diseno inicial de la navegacion y casos de uso del sistema. | Dificultad: Ordenar las rutas segun el rol del usuario. Solucion: Se diseno una matriz de rutas y permisos. |
+| 2026-11-05 | Instalacion de Laravel 11 e integracion de Laravel Breeze para el sistema de autenticacion. | Dificultad: Configuracion de las herramientas del framework. Solucion: Se instalaron las dependencias mediante Composer y npm. |
+| 2026-11-08 | Definicion de la paleta de colores y aplicacion mediante variables CSS en la hoja de estilos. | Dificultad: Evitar estilos en linea y colores duplicados. Solucion: Se centralizaron los colores en app.css con variables CSS. |
+| 2026-11-10 | Agregado de columna de rol en la migracion de usuarios, creacion de seeder y desarrollo de middleware de proteccion. | Dificultad: Bloqueo de rutas segun el tipo de usuario. Solucion: Se configuro un middleware que devuelve error 403 cuando no corresponde el rol. |
+| 2026-11-11 | Creacion de controladores y vistas con datos estaticos para administrador y cliente (tablas y formularios con validacion). | Dificultad: Mostrar datos de ejemplo sin consultar base de datos. Solucion: Se definieron arreglos PHP estaticos en los controladores. |
+| 2026-11-12 | Revision y simplificacion del diseno de la interfaz, realizacion de pruebas de flujo y captura de evidencias del sistema. | Dificultad: Mantener un diseno limpio y sobrio. Solucion: Se simplificaron las vistas y se generaron capturas completas de las funcionalidades. |
