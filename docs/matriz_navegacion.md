@@ -1,64 +1,48 @@
-# Matriz de Navegacion del Sistema
+# Matriz de Navegacion del Sistema - Hito 1
 
 Proyecto: Marketplace de Productos Artesanales
 Curso: Lenguaje de Programacion III
 Docente: Mg. Omar Sulca Correa
-Semestre: 2026-II
 
 ---
 
-## 1. Descripcion General de la Navegacion
+## 1. Descripcion General
 
-El sistema cuenta con cuatro niveles de acceso diferenciados:
-1. **Invitado (Guest):** Usuarios no autenticados que acceden al portal publico y a las vistas de autenticacion (login y registro).
-2. **Administrador (Admin):** Usuario encargado de la supervision general del sistema, auditoria de usuarios y registro de categorias.
-3. **Artesano (Productor):** Usuario vendedor que gestiona su propio inventario y catalogo de artesanias.
-4. **Cliente (Comprador):** Usuario interesado en adquirir productos artesanales y realizar seguimiento de sus pedidos.
+Para el avance del Hito 1 se definieron los dos tipos de usuario requeridos mas el invitado:
+* **Invitado (Guest):** Puede ver la pagina de bienvenida y acceder al formulario de login y registro.
+* **Administrador (admin):** Tiene acceso a su dashboard, a la tabla de usuarios registrados y al formulario de categorias.
+* **Cliente (cliente):** Tiene acceso a su dashboard, a la tabla de pedidos y al formulario de nuevo pedido.
 
-La proteccion de rutas se realiza a traves de los middlewares `auth` (proporcionado por Laravel) y `role` (`App\Http\Middleware\CheckRole`). Si un invitado solicita una ruta privada, es redirigido inmediatamente a `/login`. Si un usuario autenticado solicita una ruta que pertenece a otro rol, el sistema aborta la peticion con un error HTTP `403 Forbidden`.
+Las rutas privadas estan protegidas mediante el middleware `auth` y el middleware personalizado `role`.
 
 ---
 
-## 2. Matriz de Rutas y Accesos por Rol
+## 2. Matriz de Rutas y Permisos
 
-| Metodo | URL | Nombre de Ruta | Controlador / Accion | Roles Permitidos | Tipo de Vista | Comportamiento No Autorizado |
+| Metodo | URL | Nombre de Ruta | Controlador / Accion | Roles Permitidos | Tipo de Vista | Acceso No Autorizado |
 |---|---|---|---|---|---|---|
-| `GET` | `/` | `home` | Closure (welcome) | Todos (Invitado, Admin, Artesano, Cliente) | Bienvenida | Acceso libre publico. |
-| `GET` | `/login` | `login` | `AuthenticatedSessionController@create` | Invitado | Autenticacion | Si esta autenticado redirige a `/dashboard`. |
-| `POST` | `/login` | - | `AuthenticatedSessionController@store` | Invitado | Accion | Valida credenciales e inicia sesion. |
-| `GET` | `/register` | `register` | `RegisteredUserController@create` | Invitado | Registro | Si esta autenticado redirige a `/dashboard`. |
-| `POST` | `/register` | - | `RegisteredUserController@store` | Invitado | Accion | Crea usuario con rol seleccionado. |
-| `POST` | `/logout` | `logout` | `AuthenticatedSessionController@destroy` | Autenticado (Todos) | Accion | Cierra sesion y redirige a `/`. |
-| `GET` | `/dashboard` | `dashboard` | Closure (dashboard) | Admin, Artesano, Cliente | Dashboard Comun | Si es invitado, redirige a `/login`. |
-| `GET` | `/profile` | `profile.edit` | `ProfileController@edit` | Admin, Artesano, Cliente | Formulario Perfil | Si es invitado, redirige a `/login`. |
-| `GET` | `/admin/dashboard` | `admin.dashboard` | `AdminController@dashboard` | Solo Administrador | Dashboard Modulo | Si invitado: `/login`. Si otro rol: `403`. |
-| `GET` | `/admin/usuarios` | `admin.usuarios` | `AdminController@usuarios` | Solo Administrador | Tabla (Estadisticas y Usuarios) | Si invitado: `/login`. Si otro rol: `403`. |
-| `GET` | `/admin/categorias/crear` | `admin.categoria.create` | `AdminController@createCategoria` | Solo Administrador | Formulario (Nueva Categoria) | Si invitado: `/login`. Si otro rol: `403`. |
-| `POST` | `/admin/categorias` | `admin.categoria.store` | `AdminController@storeCategoria` | Solo Administrador | Accion (Validacion) | Si invitado: `/login`. Si otro rol: `403`. |
-| `GET` | `/artesano/dashboard` | `artesano.dashboard` | `ArtesanoController@dashboard` | Solo Artesano | Dashboard Modulo | Si invitado: `/login`. Si otro rol: `403`. |
-| `GET` | `/artesano/productos` | `artesano.productos` | `ArtesanoController@productos` | Solo Artesano | Tabla (Inventario Artesanal) | Si invitado: `/login`. Si otro rol: `403`. |
-| `GET` | `/artesano/productos/crear` | `artesano.producto.create` | `ArtesanoController@createProducto` | Solo Artesano | Formulario (Publicar Producto) | Si invitado: `/login`. Si otro rol: `403`. |
-| `POST` | `/artesano/productos` | `artesano.producto.store` | `ArtesanoController@storeProducto` | Solo Artesano | Accion (Validacion) | Si invitado: `/login`. Si otro rol: `403`. |
-| `GET` | `/cliente/dashboard` | `cliente.dashboard` | `ClienteController@dashboard` | Solo Cliente | Dashboard Modulo | Si invitado: `/login`. Si otro rol: `403`. |
-| `GET` | `/cliente/pedidos` | `cliente.pedidos` | `ClienteController@pedidos` | Solo Cliente | Tabla (Historial de Pedidos) | Si invitado: `/login`. Si otro rol: `403`. |
-| `GET` | `/cliente/pedidos/crear` | `cliente.pedido.create` | `ClienteController@createPedido` | Solo Cliente | Formulario (Solicitud Pedido) | Si invitado: `/login`. Si otro rol: `403`. |
-| `POST` | `/cliente/pedidos` | `cliente.pedido.store` | `ClienteController@storePedido` | Solo Cliente | Accion (Validacion) | Si invitado: `/login`. Si otro rol: `403`. |
+| GET | `/` | `home` | Closure (welcome) | Todos (Invitado, Admin, Cliente) | Bienvenida | Acceso publico |
+| GET | `/login` | `login` | `AuthenticatedSessionController@create` | Invitado | Autenticacion | Redirige a dashboard si esta autenticado |
+| POST | `/login` | - | `AuthenticatedSessionController@store` | Invitado | Accion | Inicia sesion |
+| GET | `/register` | `register` | `RegisteredUserController@create` | Invitado | Registro | Redirige a dashboard si esta autenticado |
+| POST | `/register` | - | `RegisteredUserController@store` | Invitado | Accion | Registra usuario con rol cliente |
+| POST | `/logout` | `logout` | `AuthenticatedSessionController@destroy` | Autenticado | Accion | Cierra sesion |
+| GET | `/dashboard` | `dashboard` | Closure (dashboard) | Admin, Cliente | Dashboard | Redirige a login si es invitado |
+| GET | `/admin/usuarios` | `admin.usuarios` | `AdminController@usuarios` | Solo Administrador | Tabla (Usuarios) | Invitado: login. Cliente: 403 |
+| GET | `/admin/formulario` | `admin.formulario` | `AdminController@create` | Solo Administrador | Formulario (Categoria) | Invitado: login. Cliente: 403 |
+| POST | `/admin/guardar` | `admin.guardar` | `AdminController@store` | Solo Administrador | Accion (Validacion) | Invitado: login. Cliente: 403 |
+| GET | `/cliente/pedidos` | `cliente.pedidos` | `ClienteController@pedidos` | Solo Cliente | Tabla (Pedidos) | Invitado: login. Admin: 403 |
+| GET | `/cliente/formulario` | `cliente.formulario` | `ClienteController@create` | Solo Cliente | Formulario (Pedido) | Invitado: login. Admin: 403 |
+| POST | `/cliente/guardar` | `cliente.guardar` | `ClienteController@store` | Solo Cliente | Accion (Validacion) | Invitado: login. Admin: 403 |
+| GET | `/profile` | `profile.edit` | `ProfileController@edit` | Admin, Cliente | Perfil | Redirige a login si es invitado |
 
 ---
 
-## 3. Resumen de Cumplimiento del Alcance
+## 3. Resumen de Vistas Implementadas
 
-* **Vistas con Formularios:**
-  * Administrador: Registro de nueva categoria (`/admin/categorias/crear`).
-  * Artesano: Publicacion de pieza artesanal (`/artesano/productos/crear`).
-  * Cliente: Solicitud de pedido personalizado (`/cliente/pedidos/crear`).
-* **Vistas con Tablas:**
-  * Administrador: Listado de usuarios del sistema (`/admin/usuarios`).
-  * Artesano: Catalogo de productos en stock (`/artesano/productos`).
-  * Cliente: Historial de compras y pedidos (`/cliente/pedidos`).
-* **Datos estaticos:**
-  * Todas las tablas reciben datos de arreglos PHP estaticos desde sus controladores, cumpliendo con no realizar consultas a base de datos para este hito.
-* **Seguridad y proteccion:**
-  * Proteccion en servidor mediante middleware en todas las rutas privadas.
-  * Menus de navegacion dinamicos mediante directivas `@auth`, `@guest` y metodos de verificacion de rol (`isAdmin()`, `isArtesano()`, `isCliente()`).
-
+* **Administrador:**
+  * Tabla: `resources/views/admin/usuarios.blade.php` (muestra datos de ejemplo estaticos).
+  * Formulario: `resources/views/admin/formulario.blade.php` (incluye `@csrf`, campos requeridos y validacion).
+* **Cliente:**
+  * Tabla: `resources/views/cliente/pedidos.blade.php` (muestra datos de ejemplo estaticos).
+  * Formulario: `resources/views/cliente/formulario.blade.php` (incluye `@csrf`, campos requeridos y validacion).

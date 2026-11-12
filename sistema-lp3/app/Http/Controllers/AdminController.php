@@ -6,90 +6,35 @@ use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    // Muestra el panel principal del administrador
-    public function dashboard()
-    {
-        // Datos estaticos de resumen para el dashboard
-        $resumen = [
-            'total_usuarios' => 48,
-            'total_artesanos' => 18,
-            'total_clientes' => 30,
-            'tiendas_activas' => 15,
-            'ventas_mes' => 'S/. 12,450.00',
-        ];
-
-        return view('admin.dashboard', compact('resumen'));
-    }
-
-    // Muestra la tabla de usuarios registrados con datos estaticos
+    // Muestra la tabla de usuarios con datos de ejemplo estaticos
     public function usuarios()
     {
-        // Arreglo estatico con datos de ejemplo de usuarios
+        // Arreglo estatico con datos de prueba
         $usuarios = [
-            [
-                'id' => 1,
-                'nombre' => 'Administrador General',
-                'email' => 'admin@artesanias.com',
-                'rol' => 'Administrador',
-                'fecha_registro' => '2026-10-15',
-                'estado' => 'Activo',
-            ],
-            [
-                'id' => 2,
-                'nombre' => 'Carlos Artesano',
-                'email' => 'artesano@artesanias.com',
-                'rol' => 'Artesano',
-                'fecha_registro' => '2026-10-18',
-                'estado' => 'Activo',
-            ],
-            [
-                'id' => 3,
-                'nombre' => 'Ana Compradora',
-                'email' => 'cliente@artesanias.com',
-                'rol' => 'Cliente',
-                'fecha_registro' => '2026-10-20',
-                'estado' => 'Activo',
-            ],
-            [
-                'id' => 4,
-                'nombre' => 'Maria Quispe Perez',
-                'email' => 'mquispe@gmail.com',
-                'rol' => 'Artesano',
-                'fecha_registro' => '2026-10-22',
-                'estado' => 'Pendiente',
-            ],
-            [
-                'id' => 5,
-                'nombre' => 'Juan Rodriguez Soto',
-                'email' => 'jrodriguez@hotmail.com',
-                'rol' => 'Cliente',
-                'fecha_registro' => '2026-10-25',
-                'estado' => 'Inactivo',
-            ],
+            ['id' => 1, 'nombre' => 'Administrador', 'email' => 'admin@udh.edu.pe', 'rol' => 'admin', 'estado' => 'Activo'],
+            ['id' => 2, 'nombre' => 'Carlos Perez', 'email' => 'carlos@udh.edu.pe', 'rol' => 'cliente', 'estado' => 'Activo'],
+            ['id' => 3, 'nombre' => 'Maria Lopez', 'email' => 'maria@udh.edu.pe', 'rol' => 'cliente', 'estado' => 'Inactivo'],
+            ['id' => 4, 'nombre' => 'Juan Torres', 'email' => 'juan@udh.edu.pe', 'rol' => 'cliente', 'estado' => 'Activo'],
         ];
 
         return view('admin.usuarios', compact('usuarios'));
     }
 
-    // Muestra el formulario para crear una categoria artesanal
-    public function createCategoria()
+    // Muestra el formulario para registrar una categoria
+    public function create()
     {
-        return view('admin.categoria-create');
+        return view('admin.formulario');
     }
 
-    // Procesa la validacion del formulario de categoria
-    public function storeCategoria(Request $request)
+    // Procesa la validacion del formulario
+    public function store(Request $request)
     {
-        // Validacion de campos requeridos
         $request->validate([
-            'nombre_categoria' => 'required|min:3|max:60',
-            'codigo' => 'required|max:10',
-            'descripcion' => 'required|min:10',
-            'estado' => 'required|in:activa,inactiva',
+            'nombre' => 'required|min:3',
+            'codigo' => 'required',
+            'descripcion' => 'required',
         ]);
 
-        // Simula guardado sin tocar base de datos
-        return redirect()->route('admin.categoria.create')->with('success', 'Categoria validada y registrada correctamente (simulacion).');
+        return back()->with('success', 'Formulario enviado y validado correctamente.');
     }
 }
-

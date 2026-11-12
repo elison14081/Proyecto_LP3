@@ -2,7 +2,6 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -30,19 +29,9 @@ class User extends Authenticatable
         ];
     }
 
-    // Metodos simples para verificar el rol del usuario
+    // Metodo simple para verificar si el usuario es administrador
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
-    }
-
-    public function isArtesano(): bool
-    {
-        return $this->role === 'artesano';
-    }
-
-    public function isCliente(): bool
-    {
-        return $this->role === 'cliente';
     }
 }

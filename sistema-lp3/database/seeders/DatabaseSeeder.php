@@ -9,31 +9,23 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Semilla de base de datos con usuarios de prueba para cada rol
+     * Usuarios de prueba para el Hito 1
      */
     public function run(): void
     {
-        // Usuario Administrador de prueba
+        // Usuario administrador
         User::create([
-            'name' => 'Administrador General',
-            'email' => 'admin@artesanias.com',
-            'password' => Hash::make('admin12345'),
+            'name' => 'Usuario Administrador',
+            'email' => 'admin@udh.edu.pe',
+            'password' => Hash::make('password123'),
             'role' => 'admin',
         ]);
 
-        // Usuario Artesano de prueba
+        // Usuario cliente
         User::create([
-            'name' => 'Carlos Artesano',
-            'email' => 'artesano@artesanias.com',
-            'password' => Hash::make('artesano123'),
-            'role' => 'artesano',
-        ]);
-
-        // Usuario Cliente de prueba
-        User::create([
-            'name' => 'Ana Compradora',
-            'email' => 'cliente@artesanias.com',
-            'password' => Hash::make('cliente123'),
+            'name' => 'Usuario Cliente',
+            'email' => 'cliente@udh.edu.pe',
+            'password' => Hash::make('password123'),
             'role' => 'cliente',
         ]);
     }

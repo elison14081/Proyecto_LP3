@@ -5,7 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ config('app.name', 'Marketplace Artesanal') }}</title>
+        <title>{{ config('app.name', 'Proyecto LP3') }}</title>
 
         <!-- Scripts y estilos -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -14,25 +14,22 @@
         <div>
             @include('layouts.navigation')
 
-            <!-- Encabezado de seccion -->
             @isset($header)
-                <header class="bg-white border-b border-gray-200 shadow-sm">
-                    <div class="max-w-7xl mx-auto py-4 px-4 sm:px-6 lg:px-8">
+                <header class="bg-white border-b border-gray-200">
+                    <div class="max-w-7xl mx-auto py-3 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>
             @endisset
 
-            <!-- Mensajes Flash de exito si existen -->
             @if (session('success'))
                 <div class="max-w-7xl mx-auto mt-4 px-4 sm:px-6 lg:px-8">
-                    <div class="p-4 rounded-md text-sm text-green-800 bg-green-100 border border-green-300">
+                    <div class="p-3 text-sm rounded bg-green-100 border border-green-300 text-green-800">
                         {{ session('success') }}
                     </div>
                 </div>
             @endif
 
-            <!-- Contenido principal -->
             <main class="py-6">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {{ $slot }}
@@ -40,10 +37,8 @@
             </main>
         </div>
 
-        <!-- Pie de pagina comun -->
-        <footer class="bg-white border-t border-gray-200 mt-12 py-4 text-center text-xs text-gray-500">
-            <p>Marketplace de Productos Artesanales - Lenguaje de Programacion III - UDH 2026</p>
-            <p class="mt-1">Sistema base para gestion de artesanos, clientes y administracion.</p>
+        <footer class="bg-white border-t border-gray-200 py-3 text-center text-xs text-gray-500">
+            <p>Proyecto LP3 - Hito 1 - UDH 2026</p>
         </footer>
     </body>
 </html>
