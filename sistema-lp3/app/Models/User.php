@@ -34,4 +34,10 @@ class User extends Authenticatable
     {
         return $this->role === 'admin';
     }
+
+    // Relacion con pedidos realizados por el usuario
+    public function pedidos()
+    {
+        return $this->hasMany(Pedido::class);
+    }
 }
