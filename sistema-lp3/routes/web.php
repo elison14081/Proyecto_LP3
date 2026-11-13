@@ -24,6 +24,7 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 // Rutas del modulo Cliente
 Route::middleware(['auth', 'role:cliente'])->prefix('cliente')->name('cliente.')->group(function () {
+    Route::get('/productos', [ClienteController::class, 'productos'])->name('productos');
     Route::get('/pedidos', [ClienteController::class, 'pedidos'])->name('pedidos');
     Route::get('/formulario', [ClienteController::class, 'create'])->name('formulario');
     Route::post('/guardar', [ClienteController::class, 'store'])->name('guardar');

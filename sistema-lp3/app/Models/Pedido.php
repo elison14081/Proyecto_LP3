@@ -36,3 +36,4 @@ class Pedido extends Model
         return $this->belongsTo(Producto::class);
     }
 }
+
