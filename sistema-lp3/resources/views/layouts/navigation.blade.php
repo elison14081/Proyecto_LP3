@@ -26,11 +26,14 @@
                         @endif
 
                         @if (Auth::user()->role === 'cliente')
+                            <a href="{{ route('cliente.productos') }}" class="px-3 py-2 rounded text-gray-700 hover:text-gray-900 {{ request()->routeIs('cliente.productos') ? 'font-bold' : '' }}">
+                                Catalogo Artesanias
+                            </a>
                             <a href="{{ route('cliente.pedidos') }}" class="px-3 py-2 rounded text-gray-700 hover:text-gray-900 {{ request()->routeIs('cliente.pedidos') ? 'font-bold' : '' }}">
-                                Tabla de Pedidos
+                                Mis Pedidos
                             </a>
                             <a href="{{ route('cliente.formulario') }}" class="px-3 py-2 rounded text-gray-700 hover:text-gray-900 {{ request()->routeIs('cliente.formulario') ? 'font-bold' : '' }}">
-                                Formulario Pedido
+                                Nuevo Pedido
                             </a>
                         @endif
                     @endauth
@@ -105,8 +108,9 @@
                 <a href="{{ route('admin.usuarios') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Tabla Usuarios</a>
                 <a href="{{ route('admin.formulario') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Formulario Categoria</a>
             @else
-                <a href="{{ route('cliente.pedidos') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Tabla Pedidos</a>
-                <a href="{{ route('cliente.formulario') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Formulario Pedido</a>
+                <a href="{{ route('cliente.productos') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Catalogo Artesanias</a>
+                <a href="{{ route('cliente.pedidos') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Mis Pedidos</a>
+                <a href="{{ route('cliente.formulario') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Nuevo Pedido</a>
             @endif
             <form method="POST" action="{{ route('logout') }}" class="mt-2 pt-2 border-t border-gray-200">
                 @csrf

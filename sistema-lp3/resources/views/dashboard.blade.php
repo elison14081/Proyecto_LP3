@@ -28,12 +28,15 @@
         @else
             <div class="border-t border-gray-200 pt-4">
                 <p class="text-sm font-semibold mb-2">Vistas disponibles para Cliente:</p>
-                <div class="flex space-x-3">
-                    <a href="{{ route('cliente.pedidos') }}" class="btn-primary-custom text-sm">
-                        Ver Tabla de Pedidos
+                <div class="flex flex-wrap gap-3">
+                    <a href="{{ route('cliente.productos') }}" class="btn-primary-custom text-sm">
+                        Ver Catalogo de Artesanias
+                    </a>
+                    <a href="{{ route('cliente.pedidos') }}" class="btn-secondary-custom text-sm">
+                        Mis Pedidos
                     </a>
                     <a href="{{ route('cliente.formulario') }}" class="btn-secondary-custom text-sm">
-                        Ir a Formulario de Pedido
+                        Solicitar Nuevo Pedido
                     </a>
                 </div>
             </div>
