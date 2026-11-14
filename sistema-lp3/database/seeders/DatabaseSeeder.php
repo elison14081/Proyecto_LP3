@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Hash;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Usuarios de prueba para el Hito 1
+     * Datos iniciales para el sistema (Hito 1 y Hito 2)
      */
     public function run(): void
     {
@@ -28,5 +28,11 @@ class DatabaseSeeder extends Seeder
             'password' => Hash::make('password123'),
             'role' => 'cliente',
         ]);
+
+        // Catalogo de productos artesanales
+        $this->call(ProductoSeeder::class);
+
+        // Pedidos de prueba del cliente
+        $this->call(PedidoSeeder::class);
     }
 }
