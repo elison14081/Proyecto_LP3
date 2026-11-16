@@ -7,9 +7,6 @@ use Illuminate\Database\Seeder;
 
 class ProductoSeeder extends Seeder
 {
-    /**
-     * Registra productos artesanales iniciales en el catalogo.
-     */
     public function run(): void
     {
         $productos = [

@@ -24,13 +24,11 @@ class Pedido extends Model
         'notas',
     ];
 
-    // Usuario que realizo el pedido
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    // Producto artesanal asociado al pedido (si aplica)
     public function producto()
     {
         return $this->belongsTo(Producto::class);

@@ -29,13 +29,11 @@ class User extends Authenticatable
         ];
     }
 
-    // Metodo simple para verificar si el usuario es administrador
     public function isAdmin(): bool
     {
         return $this->role === 'admin';
     }
 
-    // Relacion con pedidos realizados por el usuario
     public function pedidos()
     {
         return $this->hasMany(Pedido::class);

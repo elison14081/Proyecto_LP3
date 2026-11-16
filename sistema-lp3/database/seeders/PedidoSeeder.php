@@ -9,9 +9,6 @@ use Illuminate\Database\Seeder;
 
 class PedidoSeeder extends Seeder
 {
-    /**
-     * Registra pedidos de prueba para el usuario cliente.
-     */
     public function run(): void
     {
         $cliente = User::where('role', 'cliente')->first();

@@ -20,7 +20,6 @@ class Producto extends Model
         'origen',
     ];
 
-    // Relacion con pedidos donde se solicito este producto
     public function pedidos()
     {
         return $this->hasMany(Pedido::class);
