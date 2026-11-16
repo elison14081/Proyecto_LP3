@@ -1,6 +1,6 @@
 # Marketplace de Productos Artesanales
 
-Plataforma web desarrollada con el framework Laravel 11 para la promocion y venta de productos artesanales. El proyecto cuenta con sistema de autenticacion, control de navegacion por roles (administrador y cliente), vistas con interfaces estaticas y la definicion de la paleta de colores del sistema.
+Plataforma web desarrollada con el framework Laravel 11 para la promocion y venta de productos artesanales. El proyecto cuenta con sistema de autenticacion, control de navegacion por roles (administrador y cliente), y el modulo principal del cliente con persistencia real en base de datos SQLite mediante el patron MVC.
 
 ---
 
@@ -11,7 +11,7 @@ Para la revision del sistema y sus diferentes niveles de acceso, se han generado
 | Rol | Correo Electronico | Contrasena | Descripcion de Acceso |
 |---|---|---|---|
 | Administrador | `admin@udh.edu.pe` | `password123` | Acceso a panel de administracion, gestion de usuarios y categorias |
-| Cliente | `cliente@udh.edu.pe` | `password123` | Acceso a panel de cliente, catalogo y registro de pedidos |
+| Cliente | `cliente@udh.edu.pe` | `password123` | Acceso a catalogo de artesanias, mis pedidos y registro de solicitudes |
 
 ---
 
@@ -44,7 +44,7 @@ cp .env.example .env
 php artisan key:generate
 ```
 
-4. Crear la base de datos SQLite y ejecutar las migraciones junto con el seeder:
+4. Crear la base de datos SQLite y ejecutar las migraciones junto con los seeders de prueba:
 ```bash
 touch database/database.sqlite
 php artisan migrate:fresh --seed
@@ -69,19 +69,27 @@ La aplicacion se encontrara accesible en: `http://127.0.0.1:8000`
 * **General (Usuarios autenticados):**
   * `/dashboard`: Panel principal con opciones diferenciadas segun el rol del usuario autenticado.
 
-* **Modulo Administrador:**
-  * `/admin/usuarios`: Vista de tabla de usuarios registrados (datos estaticos).
+* **Modulo Administrador (Hito 1):**
+  * `/admin/usuarios`: Vista de tabla de usuarios registrados.
   * `/admin/formulario`: Formulario para registro de categorias de artesanias (con proteccion CSRF y validacion).
 
-* **Modulo Cliente:**
-  * `/cliente/pedidos`: Vista de tabla del historial de pedidos (datos estaticos).
-  * `/cliente/formulario`: Formulario para realizacion de pedidos de artesanias (con proteccion CSRF y validacion).
+* **Modulo Principal del Cliente (Hito 2 - Extremo a Extremo con Base de Datos):**
+  * `/cliente/productos`: Catalogo de productos artesanales disponibles consultados desde la base de datos.
+  * `/cliente/pedidos`: Listado del historial de pedidos del cliente autenticado con datos persistidos en SQLite.
+  * `/cliente/formulario`: Formulario para solicitud de nuevos pedidos con validacion, persistencia y confirmacion en tiempo real.
 
 ---
 
-## Documentacion
+## Documentacion del Proyecto
 
-* `docs/branding.md`: Especificacion de la paleta de colores del proyecto y variables CSS.
-* `docs/matriz_navegacion.md`: Matriz completa de rutas, metodos HTTP y permisos de acceso por rol.
-* `docs/bitacora.md`: Registro de sesiones de trabajo del desarrollo.
-* `docs/evidencias/`: Capturas de pantalla con las pruebas visuales del funcionamiento del sistema.
+* **Hito 1:**
+  * `docs/branding.md`: Especificacion de la paleta de colores del proyecto y variables CSS.
+  * `docs/matriz_navegacion.md`: Matriz de rutas, metodos HTTP y permisos de acceso por rol.
+  * `docs/evidencias/`: Capturas de pantalla del Hito 1.
+
+* **Hito 2:**
+  * `docs/hito2/avance.md` (y `.docx`): Tabla de avance del modulo principal del cliente (Anexo A).
+  * `docs/hito2/pruebas.md` (y `.docx`): Casos de prueba manuales ejecutados sobre el modulo (Anexo B).
+  * `docs/hito2/informe_evidencias.md` (y `.docx`): Informe detallado de evidencias visuales, comparacion antes/despues y datos en SQLite.
+  * `docs/hito2/evidencias/`: Capturas de pantalla numeradas y descriptivas del Hito 2.
+  * `docs/bitacora.md` (y `.docx`): Bitacora de desarrollo actualizada con horas y sesiones (Anexo C).
