@@ -9,10 +9,8 @@ use Illuminate\Support\Facades\Auth;
 
 class ClienteController extends Controller
 {
-    // Muestra el listado de pedidos del cliente autenticado desde la base de datos
     public function pedidos()
     {
-        // Se obtienen los registros guardados del usuario en sesion
         $pedidos = Pedido::where('user_id', Auth::id())
             ->latest()
             ->get();
@@ -20,15 +18,27 @@ class ClienteController extends Controller
         return view('cliente.pedidos', compact('pedidos'));
     }
 
-    // Muestra el catalogo de productos artesanales disponibles
-    public function productos()
+    public function productos(Request $request)
     {
-        $productos = Producto::orderBy('nombre')->get();
+        $query = Producto::query();
 
-        return view('cliente.productos', compact('productos'));
+        if ($request->filled('categoria')) {
+            $query->where('categoria', $request->categoria);
+        }
+
+        if ($request->filled('buscar')) {
+            $query->where(function ($q) use ($request) {
+                $q->where('nombre', 'like', '%' . $request->buscar . '%')
+                  ->orWhere('origen', 'like', '%' . $request->buscar . '%');
+            });
+        }
+
+        $productos = $query->orderBy('nombre')->get();
+        $categorias = Producto::select('categoria')->distinct()->pluck('categoria');
+
+        return view('cliente.productos', compact('productos', 'categorias'));
     }
 
-    // Muestra el formulario para registrar un nuevo pedido
     public function create()
     {
         $productos = Producto::orderBy('nombre')->get();
@@ -36,7 +46,6 @@ class ClienteController extends Controller
         return view('cliente.formulario', compact('productos'));
     }
 
-    // Valida y guarda un nuevo pedido en la base de datos
     public function store(Request $request)
     {
         $request->validate([
@@ -53,7 +62,6 @@ class ClienteController extends Controller
             'direccion.min' => 'La direccion debe tener al menos 5 caracteres.',
         ]);
 
-        // Determinar nombre y precio del producto
         $nombreProducto = 'Artesania tradicional';
         $precioUnitario = 45.00;
         $productoId = null;
@@ -74,11 +82,9 @@ class ClienteController extends Controller
         $cantidad = (int) $request->cantidad;
         $total = $precioUnitario * $cantidad;
 
-        // Generar codigo correlativo
         $correlativo = str_pad(Pedido::count() + 1, 4, '0', STR_PAD_LEFT);
         $codigo = 'PED-' . $correlativo;
 
-        // Guardar en la base de datos mediante el modelo Pedido
         Pedido::create([
             'codigo' => $codigo,
             'user_id' => Auth::id(),
@@ -93,5 +99,23 @@ class ClienteController extends Controller
         ]);
 
         return redirect()->route('cliente.pedidos')->with('success', 'Pedido ' . $codigo . ' registrado correctamente.');
+    }
+
+    public function show($id)
+    {
+        $pedido = Pedido::where('user_id', Auth::id())->findOrFail($id);
+
+        return view('cliente.detalle', compact('pedido'));
+    }
+
+    public function cancelar($id)
+    {
+        $pedido = Pedido::where('user_id', Auth::id())
+            ->where('estado', 'Pendiente')
+            ->findOrFail($id);
+
+        $pedido->update(['estado' => 'Cancelado']);
+
+        return redirect()->route('cliente.pedidos')->with('success', 'El pedido ' . $pedido->codigo . ' ha sido cancelado.');
     }
 }
