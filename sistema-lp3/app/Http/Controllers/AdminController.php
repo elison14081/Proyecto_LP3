@@ -10,12 +10,7 @@ class AdminController extends Controller
 {
     public function usuarios()
     {
-        $usuarios = [
-            ['id' => 1, 'nombre' => 'Administrador', 'email' => 'admin@udh.edu.pe', 'rol' => 'admin', 'estado' => 'Activo'],
-            ['id' => 2, 'nombre' => 'Carlos Perez', 'email' => 'carlos@udh.edu.pe', 'rol' => 'cliente', 'estado' => 'Activo'],
-            ['id' => 3, 'nombre' => 'Maria Lopez', 'email' => 'maria@udh.edu.pe', 'rol' => 'cliente', 'estado' => 'Inactivo'],
-            ['id' => 4, 'nombre' => 'Juan Torres', 'email' => 'juan@udh.edu.pe', 'rol' => 'cliente', 'estado' => 'Activo'],
-        ];
+        $usuarios = User::orderBy('id')->get();
 
         return view('admin.usuarios', compact('usuarios'));
     }
