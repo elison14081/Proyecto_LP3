@@ -18,10 +18,13 @@
 
                         @if (Auth::user()->role === 'admin')
                             <a href="{{ route('admin.usuarios') }}" class="px-3 py-2 rounded text-gray-700 hover:text-gray-900 {{ request()->routeIs('admin.usuarios') ? 'font-bold' : '' }}">
-                                Tabla de Usuarios
+                                Usuarios
+                            </a>
+                            <a href="{{ route('admin.pedidos') }}" class="px-3 py-2 rounded text-gray-700 hover:text-gray-900 {{ request()->routeIs('admin.pedidos') ? 'font-bold' : '' }}">
+                                Supervision Pedidos
                             </a>
                             <a href="{{ route('admin.formulario') }}" class="px-3 py-2 rounded text-gray-700 hover:text-gray-900 {{ request()->routeIs('admin.formulario') ? 'font-bold' : '' }}">
-                                Formulario Categoria
+                                Nueva Categoria
                             </a>
                         @endif
 
@@ -105,8 +108,9 @@
         @auth
             <a href="{{ route('dashboard') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Dashboard</a>
             @if (Auth::user()->role === 'admin')
-                <a href="{{ route('admin.usuarios') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Tabla Usuarios</a>
-                <a href="{{ route('admin.formulario') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Formulario Categoria</a>
+                <a href="{{ route('admin.usuarios') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Usuarios</a>
+                <a href="{{ route('admin.pedidos') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Supervision Pedidos</a>
+                <a href="{{ route('admin.formulario') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Nueva Categoria</a>
             @else
                 <a href="{{ route('cliente.productos') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Catalogo Artesanias</a>
                 <a href="{{ route('cliente.pedidos') }}" class="block px-3 py-2 rounded text-sm text-gray-700">Mis Pedidos</a>

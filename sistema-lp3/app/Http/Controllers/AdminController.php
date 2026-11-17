@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pedido;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class AdminController extends Controller
 {
-    // Muestra la tabla de usuarios con datos de ejemplo estaticos
     public function usuarios()
     {
-        // Arreglo estatico con datos de prueba
         $usuarios = [
             ['id' => 1, 'nombre' => 'Administrador', 'email' => 'admin@udh.edu.pe', 'rol' => 'admin', 'estado' => 'Activo'],
             ['id' => 2, 'nombre' => 'Carlos Perez', 'email' => 'carlos@udh.edu.pe', 'rol' => 'cliente', 'estado' => 'Activo'],
@@ -20,13 +20,30 @@ class AdminController extends Controller
         return view('admin.usuarios', compact('usuarios'));
     }
 
-    // Muestra el formulario para registrar una categoria
+    public function pedidos()
+    {
+        $pedidos = Pedido::with('user')->latest()->get();
+
+        return view('admin.pedidos', compact('pedidos'));
+    }
+
+    public function actualizarEstado($id, Request $request)
+    {
+        $request->validate([
+            'estado' => 'required|in:Pendiente,En camino,Entregado,Cancelado',
+        ]);
+
+        $pedido = Pedido::findOrFail($id);
+        $pedido->update(['estado' => $request->estado]);
+
+        return back()->with('success', 'Estado del pedido ' . $pedido->codigo . ' actualizado a ' . $request->estado . '.');
+    }
+
     public function create()
     {
         return view('admin.formulario');
     }
 
-    // Procesa la validacion del formulario
     public function store(Request $request)
     {
         $request->validate([

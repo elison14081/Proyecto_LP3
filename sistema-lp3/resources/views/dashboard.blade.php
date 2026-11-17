@@ -16,12 +16,15 @@
         @if (Auth::user()->role === 'admin')
             <div class="border-t border-gray-200 pt-4">
                 <p class="text-sm font-semibold mb-2">Vistas disponibles para Administrador:</p>
-                <div class="flex space-x-3">
+                <div class="flex flex-wrap gap-3">
                     <a href="{{ route('admin.usuarios') }}" class="btn-primary-custom text-sm">
-                        Ver Tabla de Usuarios
+                        Gestion de Usuarios
+                    </a>
+                    <a href="{{ route('admin.pedidos') }}" class="btn-secondary-custom text-sm">
+                        Supervision de Pedidos
                     </a>
                     <a href="{{ route('admin.formulario') }}" class="btn-secondary-custom text-sm">
-                        Ir a Formulario de Categoria
+                        Registrar Categoria
                     </a>
                 </div>
             </div>
