@@ -69,14 +69,18 @@ La aplicacion se encontrara accesible en: `http://127.0.0.1:8000`
 * **General (Usuarios autenticados):**
   * `/dashboard`: Panel principal con opciones diferenciadas segun el rol del usuario autenticado.
 
-* **Modulo Administrador (Hito 1):**
-  * `/admin/usuarios`: Vista de tabla de usuarios registrados.
+* **Modulo Administrador:**
+  * `/admin/usuarios`: Vista de gestion de usuarios conectados en tiempo real a SQLite.
+  * `/admin/pedidos`: Supervision global de pedidos de clientes y actualizacion dinamica de estado.
+  * `/admin/pedidos/{id}/estado`: Ruta POST para actualizacion de estado del pedido.
   * `/admin/formulario`: Formulario para registro de categorias de artesanias (con proteccion CSRF y validacion).
 
-* **Modulo Principal del Cliente (Hito 2 - Extremo a Extremo con Base de Datos):**
-  * `/cliente/productos`: Catalogo de productos artesanales disponibles consultados desde la base de datos.
-  * `/cliente/pedidos`: Listado del historial de pedidos del cliente autenticado con datos persistidos en SQLite.
-  * `/cliente/formulario`: Formulario para solicitud de nuevos pedidos con validacion, persistencia y confirmacion en tiempo real.
+* **Modulo del Cliente (Operativo al 100%):**
+  * `/cliente/productos`: Catalogo de productos artesanales con busqueda predictiva por texto y filtro por categoria.
+  * `/cliente/pedidos`: Listado del historial de compras personales del cliente autenticado.
+  * `/cliente/pedidos/{id}`: Vista detallada de un pedido especifico con desglose de importes.
+  * `/cliente/pedidos/{id}/cancelar`: Ruta POST para cancelacion segura de pedidos en estado Pendiente.
+  * `/cliente/formulario`: Formulario para solicitud de nuevos pedidos con validacion, persistencia y confirmacion inmediata.
 
 ---
 
@@ -92,4 +96,13 @@ La aplicacion se encontrara accesible en: `http://127.0.0.1:8000`
   * `docs/hito2/pruebas.md` (y `.docx`): Casos de prueba manuales ejecutados sobre el modulo (Anexo B).
   * `docs/hito2/informe_evidencias.md` (y `.docx`): Informe detallado de evidencias visuales, comparacion antes/despues y datos en SQLite.
   * `docs/hito2/evidencias/`: Capturas de pantalla numeradas y descriptivas del Hito 2.
-  * `docs/bitacora.md` (y `.docx`): Bitacora de desarrollo actualizada con horas y sesiones (Anexo C).
+
+* **Hito 3 (Avance al 70%):**
+  * `docs/hito3/avance.md` (y `.docx`): Tabla ponderada de estimacion y control de avance al 70% (Anexo A).
+  * `docs/hito3/pruebas.md` (y `.docx`): Matriz de 8 casos de prueba manuales del flujo operativo (Anexo B).
+  * `docs/hito3/errores.md` (y `.docx`): Registro de incidencias tecnicas detectadas y solucionadas (Anexo C).
+  * `docs/hito3/plan.md` (y `.docx`): Plan de trabajo y gestion de riesgos para el 30% restante (Anexo D).
+  * `docs/hito3/informe-evidencias.md` (y `.docx`, `.pdf`): Informe formal de evidencias visuales con 11 capturas.
+  * `docs/hito3/capturas/`: Directorio con las 11 capturas de pantalla de evidencias del Hito 3.
+  * `database/script.sql`: Script SQL con estructura de tablas y datos iniciales de SQLite.
+  * `docs/bitacora.md` (y `.docx`): Bitacora de desarrollo con sesiones, horas y actividades actualizadas (Anexo E).
