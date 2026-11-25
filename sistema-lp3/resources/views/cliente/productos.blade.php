@@ -4,11 +4,28 @@
             <h2 class="font-bold text-lg text-gray-800 leading-tight">
                 Catalogo de Artesanias
             </h2>
-            <a href="{{ route('cliente.formulario') }}" class="btn-primary-custom text-xs">
-                Solicitar Pedido Personalizado
-            </a>
+            <div class="space-x-2">
+                <a href="{{ route('cliente.carrito') }}" class="btn-secondary-custom text-xs">
+                    Ver Carrito ({{ count(session('carrito', [])) }})
+                </a>
+                <a href="{{ route('cliente.formulario') }}" class="btn-primary-custom text-xs">
+                    Pedido Directo
+                </a>
+            </div>
         </div>
     </x-slot>
+
+    @if (session('success'))
+        <div class="mb-4 p-3 rounded bg-green-100 border border-green-300 text-green-800 text-xs">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div class="mb-4 p-3 rounded bg-red-100 border border-red-300 text-red-800 text-xs">
+            {{ session('error') }}
+        </div>
+    @endif
 
     <div class="bg-white p-5 rounded border border-gray-200 shadow-sm mb-6">
         <form method="GET" action="{{ route('cliente.productos') }}" class="mb-5 pb-4 border-b border-gray-200">
@@ -54,7 +71,7 @@
                             <th class="px-4 py-2 text-left">Origen</th>
                             <th class="px-4 py-2 text-left">Precio Unitario</th>
                             <th class="px-4 py-2 text-left">Stock</th>
-                            <th class="px-4 py-2 text-center">Accion</th>
+                            <th class="px-4 py-2 text-center">Acciones</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200">
@@ -66,10 +83,22 @@
                                 <td class="px-4 py-2 text-gray-600">{{ $producto->origen ?? 'Local' }}</td>
                                 <td class="px-4 py-2 font-semibold" style="color: var(--color-accent);">S/. {{ number_format($producto->precio, 2) }}</td>
                                 <td class="px-4 py-2 text-gray-600">{{ $producto->stock }} und.</td>
-                                <td class="px-4 py-2 text-center">
-                                    <a href="{{ route('cliente.formulario', ['producto_id' => $producto->id]) }}" class="btn-secondary-custom btn-sm-custom">
-                                        Pedir
-                                    </a>
+                                <td class="px-4 py-2 text-center space-x-1 whitespace-nowrap">
+                                    @if ($producto->stock > 0)
+                                        <form method="POST" action="{{ route('cliente.carrito.agregar') }}" class="inline-flex items-center space-x-1">
+                                            @csrf
+                                            <input type="hidden" name="producto_id" value="{{ $producto->id }}">
+                                            <input type="hidden" name="cantidad" value="1">
+                                            <button type="submit" class="btn-primary-custom btn-sm-custom">
+                                                Agregar
+                                            </button>
+                                        </form>
+                                        <a href="{{ route('cliente.formulario', ['producto_id' => $producto->id]) }}" class="btn-secondary-custom btn-sm-custom">
+                                            Pedir
+                                        </a>
+                                    @else
+                                        <span class="px-2 py-0.5 text-xs rounded bg-red-100 text-red-700 border border-red-200">Sin stock</span>
+                                    @endif
                                 </td>
                             </tr>
                         @endforeach

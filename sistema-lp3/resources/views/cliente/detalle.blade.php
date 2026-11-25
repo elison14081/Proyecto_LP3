@@ -40,6 +40,10 @@
                 <span class="text-gray-500 block mb-0.5">Total a Pagar</span>
                 <span class="font-bold text-sm" style="color: var(--color-accent);">S/. {{ number_format($pedido->total, 2) }}</span>
             </div>
+            <div class="bg-gray-50 p-3 rounded border border-gray-100 sm:col-span-2">
+                <span class="text-gray-500 block mb-0.5">Metodo de Pago</span>
+                <span class="font-semibold text-gray-900 text-sm">{{ $pedido->metodo_pago }}</span>
+            </div>
         </div>
 
         <div class="text-xs space-y-3 mb-5 border-t border-gray-100 pt-4">
@@ -60,9 +64,14 @@
         </div>
 
         <div class="flex justify-between items-center pt-3 border-t border-gray-200">
-            <a href="{{ route('cliente.pedidos') }}" class="btn-secondary-custom text-xs">
-                Volver a Mis Pedidos
-            </a>
+            <div class="space-x-2">
+                <a href="{{ route('cliente.pedidos') }}" class="btn-secondary-custom text-xs">
+                    Volver a Mis Pedidos
+                </a>
+                <a href="{{ route('cliente.pedidos.comprobante', $pedido->id) }}" class="btn-primary-custom text-xs">
+                    Ver Comprobante
+                </a>
+            </div>
 
             @if ($pedido->estado === 'Pendiente')
                 <form method="POST" action="{{ route('cliente.pedidos.cancelar', $pedido->id) }}" onsubmit="return confirm('Desea cancelar este pedido?');">

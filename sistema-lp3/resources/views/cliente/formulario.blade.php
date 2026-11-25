@@ -23,7 +23,6 @@
         <form method="POST" action="{{ route('cliente.guardar') }}">
             @csrf
 
-            <!-- Seleccionar producto del catalogo -->
             <div class="mb-4">
                 <label for="producto_id" class="block text-xs font-semibold text-gray-700 mb-1">
                     Seleccionar Producto del Catalogo (Opcional)
@@ -32,14 +31,13 @@
                     <option value="">-- Seleccione una artesania o escriba abajo --</option>
                     @foreach ($productos as $prod)
                         <option value="{{ $prod->id }}" {{ (string) old('producto_id', request('producto_id')) === (string) $prod->id ? 'selected' : '' }}>
-                            {{ $prod->nombre }} - S/. {{ number_format($prod->precio, 2) }} ({{ $prod->origen ?? 'Local' }})
+                            {{ $prod->nombre }} - S/. {{ number_format($prod->precio, 2) }} (Stock: {{ $prod->stock }})
                         </option>
                     @endforeach
                 </select>
-                <span class="text-xs text-gray-400">Si selecciona un producto de la lista, se tomara su precio establecido.</span>
+                <span class="text-xs text-gray-400">Si selecciona un producto de la lista, se tomara su precio y se descontara del stock.</span>
             </div>
 
-            <!-- O escribir producto personalizado -->
             <div class="mb-4">
                 <label for="producto" class="block text-xs font-semibold text-gray-700 mb-1">
                     O Escriba el Nombre de la Artesania
@@ -47,15 +45,25 @@
                 <input type="text" id="producto" name="producto" value="{{ old('producto') }}" placeholder="Ejemplo: Poncho de lana de oveja tradicional" class="w-full text-sm border-gray-300 rounded shadow-sm">
             </div>
 
-            <!-- Cantidad -->
-            <div class="mb-4">
-                <label for="cantidad" class="block text-xs font-semibold text-gray-700 mb-1">
-                    Cantidad <span class="text-red-500">*</span>
-                </label>
-                <input type="number" id="cantidad" name="cantidad" value="{{ old('cantidad', 1) }}" min="1" max="50" class="w-full text-sm border-gray-300 rounded shadow-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+                <div>
+                    <label for="cantidad" class="block text-xs font-semibold text-gray-700 mb-1">
+                        Cantidad <span class="text-red-500">*</span>
+                    </label>
+                    <input type="number" id="cantidad" name="cantidad" value="{{ old('cantidad', 1) }}" min="1" max="50" class="w-full text-sm border-gray-300 rounded shadow-sm">
+                </div>
+                <div>
+                    <label for="metodo_pago" class="block text-xs font-semibold text-gray-700 mb-1">
+                        Metodo de Pago <span class="text-red-500">*</span>
+                    </label>
+                    <select id="metodo_pago" name="metodo_pago" class="w-full text-sm border-gray-300 rounded shadow-sm">
+                        <option value="Efectivo contra entrega" {{ old('metodo_pago') === 'Efectivo contra entrega' ? 'selected' : '' }}>Efectivo contra entrega</option>
+                        <option value="Yape / Plin" {{ old('metodo_pago') === 'Yape / Plin' ? 'selected' : '' }}>Yape / Plin</option>
+                        <option value="Tarjeta de credito/debito" {{ old('metodo_pago') === 'Tarjeta de credito/debito' ? 'selected' : '' }}>Tarjeta de credito/debito</option>
+                    </select>
+                </div>
             </div>
 
-            <!-- Direccion de envio -->
             <div class="mb-4">
                 <label for="direccion" class="block text-xs font-semibold text-gray-700 mb-1">
                     Direccion de Envio <span class="text-red-500">*</span>
@@ -63,7 +71,6 @@
                 <input type="text" id="direccion" name="direccion" value="{{ old('direccion') }}" placeholder="Ejemplo: Jr. General Prado 340, Huanuco" class="w-full text-sm border-gray-300 rounded shadow-sm">
             </div>
 
-            <!-- Notas adicionales -->
             <div class="mb-5">
                 <label for="notas" class="block text-xs font-semibold text-gray-700 mb-1">
                     Indicaciones Adicionales (Opcional)

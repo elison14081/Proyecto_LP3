@@ -67,10 +67,13 @@
                                     <a href="{{ route('cliente.pedidos.show', $pedido->id) }}" class="btn-secondary-custom btn-sm-custom">
                                         Detalle
                                     </a>
+                                    <a href="{{ route('cliente.pedidos.comprobante', $pedido->id) }}" class="btn-primary-custom btn-sm-custom">
+                                        Comprobante
+                                    </a>
                                     @if ($pedido->estado === 'Pendiente')
                                         <form method="POST" action="{{ route('cliente.pedidos.cancelar', $pedido->id) }}" class="inline" onsubmit="return confirm('Desea cancelar este pedido?');">
                                             @csrf
-                                            <button type="submit" class="btn-danger-custom text-xs">
+                                            <button type="submit" class="btn-danger-custom btn-sm-custom">
                                                 Cancelar
                                             </button>
                                         </form>

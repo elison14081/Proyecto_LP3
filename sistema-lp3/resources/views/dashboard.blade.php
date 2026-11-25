@@ -17,14 +17,17 @@
             <div class="border-t border-gray-200 pt-4">
                 <p class="text-sm font-semibold mb-2">Vistas disponibles para Administrador:</p>
                 <div class="flex flex-wrap gap-3">
-                    <a href="{{ route('admin.usuarios') }}" class="btn-primary-custom text-sm">
-                        Gestion de Usuarios
+                    <a href="{{ route('admin.productos') }}" class="btn-primary-custom text-sm">
+                        Gestion de Productos
                     </a>
                     <a href="{{ route('admin.pedidos') }}" class="btn-secondary-custom text-sm">
                         Supervision de Pedidos
                     </a>
-                    <a href="{{ route('admin.formulario') }}" class="btn-secondary-custom text-sm">
-                        Registrar Categoria
+                    <a href="{{ route('admin.usuarios') }}" class="btn-secondary-custom text-sm">
+                        Gestion de Usuarios
+                    </a>
+                    <a href="{{ route('admin.reportes') }}" class="btn-secondary-custom text-sm">
+                        Reportes de Ventas
                     </a>
                 </div>
             </div>
@@ -35,11 +38,14 @@
                     <a href="{{ route('cliente.productos') }}" class="btn-primary-custom text-sm">
                         Ver Catalogo de Artesanias
                     </a>
+                    <a href="{{ route('cliente.carrito') }}" class="btn-secondary-custom text-sm">
+                        Mi Carrito ({{ count(session('carrito', [])) }})
+                    </a>
                     <a href="{{ route('cliente.pedidos') }}" class="btn-secondary-custom text-sm">
                         Mis Pedidos
                     </a>
                     <a href="{{ route('cliente.formulario') }}" class="btn-secondary-custom text-sm">
-                        Solicitar Nuevo Pedido
+                        Solicitar Pedido Directo
                     </a>
                 </div>
             </div>
