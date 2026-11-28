@@ -10,12 +10,6 @@
         </div>
     </x-slot>
 
-    @if (session('success'))
-        <div class="mb-4 p-3 rounded bg-green-100 border border-green-300 text-green-800 text-xs">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="bg-white p-5 rounded border border-gray-200 shadow-sm">
         <h3 class="font-semibold text-sm mb-1" style="color: var(--color-primary);">Catalogo Registrado ({{ $productos->count() }})</h3>
         <p class="text-xs text-gray-500 mb-4">Administra las artesanias disponibles en la base de datos.</p>

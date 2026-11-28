@@ -15,18 +15,6 @@
         </div>
     </x-slot>
 
-    @if (session('success'))
-        <div class="mb-4 p-3 rounded bg-green-100 border border-green-300 text-green-800 text-xs">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if (session('error'))
-        <div class="mb-4 p-3 rounded bg-red-100 border border-red-300 text-red-800 text-xs">
-            {{ session('error') }}
-        </div>
-    @endif
-
     <div class="bg-white p-5 rounded border border-gray-200 shadow-sm mb-6">
         <form method="GET" action="{{ route('cliente.productos') }}" class="mb-5 pb-4 border-b border-gray-200">
             <div class="flex flex-wrap items-end gap-3">

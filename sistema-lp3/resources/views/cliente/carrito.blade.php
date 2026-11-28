@@ -10,18 +10,6 @@
         </div>
     </x-slot>
 
-    @if (session('success'))
-        <div class="mb-4 p-3 rounded bg-green-100 border border-green-300 text-green-800 text-xs">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    @if (session('error'))
-        <div class="mb-4 p-3 rounded bg-red-100 border border-red-300 text-red-800 text-xs">
-            {{ session('error') }}
-        </div>
-    @endif
-
     @if ($errors->any())
         <div class="mb-4 p-3 rounded bg-red-100 border border-red-300 text-red-700 text-xs">
             <ul class="list-disc list-inside">
