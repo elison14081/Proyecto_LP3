@@ -21,6 +21,7 @@ class Pedido extends Model
         'total',
         'direccion_envio',
         'estado',
+        'metodo_pago',
         'notas',
     ];
 

@@ -10,12 +10,6 @@
         </div>
     </x-slot>
 
-    @if (session('success'))
-        <div class="mb-4 p-3 rounded bg-green-100 border border-green-300 text-green-800 text-xs">
-            {{ session('success') }}
-        </div>
-    @endif
-
     <div class="bg-white p-5 rounded border border-gray-200 shadow-sm">
         <h3 class="font-semibold text-sm mb-1" style="color: var(--color-primary);">Supervision Global de Pedidos</h3>
         <p class="text-xs text-gray-500 mb-4">Listado de todos los pedidos registrados por los clientes en la plataforma.</p>
@@ -32,6 +26,7 @@
                             <th class="px-4 py-2 text-left">Producto</th>
                             <th class="px-4 py-2 text-left">Cant.</th>
                             <th class="px-4 py-2 text-left">Total</th>
+                            <th class="px-4 py-2 text-left">Pago</th>
                             <th class="px-4 py-2 text-left">Direccion</th>
                             <th class="px-4 py-2 text-left">Estado Actual</th>
                             <th class="px-4 py-2 text-center">Actualizar Estado</th>
@@ -45,6 +40,7 @@
                                 <td class="px-4 py-2 text-gray-700">{{ $p->nombre_producto }}</td>
                                 <td class="px-4 py-2 text-gray-600">{{ $p->cantidad }}</td>
                                 <td class="px-4 py-2 font-semibold" style="color: var(--color-accent);">S/. {{ number_format($p->total, 2) }}</td>
+                                <td class="px-4 py-2 text-xs text-gray-600">{{ $p->metodo_pago }}</td>
                                 <td class="px-4 py-2 text-xs text-gray-600">{{ $p->direccion_envio }}</td>
                                 <td class="px-4 py-2">
                                     <span class="px-2 py-0.5 text-xs rounded border {{ $p->estado === 'Entregado' ? 'bg-green-100 text-green-800 border-green-300' : ($p->estado === 'Cancelado' ? 'bg-red-100 text-red-800 border-red-300' : 'bg-yellow-100 text-yellow-800 border-yellow-300') }}">

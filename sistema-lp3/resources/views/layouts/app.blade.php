@@ -29,6 +29,14 @@
                 </div>
             @endif
 
+            @if (session('error'))
+                <div class="max-w-7xl mx-auto mt-4 px-4 sm:px-6 lg:px-8">
+                    <div class="p-3 text-sm rounded bg-red-100 border border-red-300 text-red-800">
+                        {{ session('error') }}
+                    </div>
+                </div>
+            @endif
+
             <main class="py-6">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     {{ $slot }}

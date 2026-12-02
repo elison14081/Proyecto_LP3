@@ -22,6 +22,7 @@
                         <th class="px-4 py-2 text-left">Nombre</th>
                         <th class="px-4 py-2 text-left">Correo Electronico</th>
                         <th class="px-4 py-2 text-left">Rol Asignado</th>
+                        <th class="px-4 py-2 text-left">Pedidos</th>
                         <th class="px-4 py-2 text-left">Fecha de Registro</th>
                     </tr>
                 </thead>
@@ -36,6 +37,7 @@
                                     {{ $u->role }}
                                 </span>
                             </td>
+                            <td class="px-4 py-2 text-xs text-gray-700">{{ $u->pedidos_count }}</td>
                             <td class="px-4 py-2 text-xs text-gray-500">
                                 {{ $u->created_at ? $u->created_at->format('d/m/Y') : 'Inicial' }}
                             </td>
