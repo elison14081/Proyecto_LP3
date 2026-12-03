@@ -49,7 +49,7 @@ class Hito1Test extends TestCase
         $this->actingAs($cliente)->get('/cliente/productos')->assertStatus(200)->assertSee('Catalogo de Artesanias');
         $this->actingAs($cliente)->get('/cliente/carrito')->assertStatus(200)->assertSee('Carrito de Compras');
         $this->actingAs($cliente)->get('/cliente/pedidos')->assertStatus(200)->assertSee('Mis Pedidos');
-        $this->actingAs($cliente)->get('/cliente/formulario')->assertStatus(200)->assertSee('Registrar Nuevo Pedido');
+        $this->actingAs($cliente)->get('/cliente/formulario')->assertStatus(404);
     }
 
     public function test_cliente_bloqueado_en_rutas_de_administrador(): void
@@ -107,6 +107,11 @@ class Hito1Test extends TestCase
             'producto_id' => $producto->id,
             'cantidad' => 2,
         ])->assertSessionHas('success');
+
+        $this->actingAs($cliente)->post('/cliente/carrito/confirmar', [
+            'direccion' => '',
+            'metodo_pago' => 'Yape / Plin',
+        ])->assertSessionHasErrors(['direccion']);
 
         $this->actingAs($cliente)->post('/cliente/carrito/confirmar', [
             'direccion' => 'Jr. Huallayco 450, Huanuco',

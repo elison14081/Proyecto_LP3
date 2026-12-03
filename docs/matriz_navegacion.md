@@ -8,7 +8,7 @@ Definicion de rutas, controladores, metodos HTTP y permisos de acceso para cada 
 
 * **Invitado:** Usuario sin iniciar sesion. Puede acceder a la pagina de bienvenida, al formulario de inicio de sesion y al registro de cuentas (rol cliente por defecto).
 * **Administrador:** Usuario autenticado con rol `admin`. Tiene acceso al dashboard principal, CRUD completo de productos, supervision y actualizacion de estados de pedidos, gestion de usuarios y reportes de ventas con exportacion CSV.
-* **Cliente:** Usuario autenticado con rol `cliente`. Tiene acceso al dashboard principal, catalogo de artesanias con busqueda y filtros, carrito de compras con metodo de pago, historial de pedidos, pedido directo, vista de detalle, comprobante imprimible y cancelacion de pedidos pendientes.
+* **Cliente:** Usuario autenticado con rol `cliente`. Tiene acceso al dashboard principal, catalogo de artesanias con busqueda y filtros, carrito de compras con metodo de pago, historial de pedidos, vista de detalle, comprobante imprimible y cancelacion de pedidos pendientes.
 
 El acceso no autorizado esta protegido mediante el middleware `auth` y el middleware personalizado `role` (`CheckRole`). Si un invitado intenta ingresar a una ruta privada, es redirigido a `/login`. Si un usuario autenticado accede a una ruta de otro rol, recibe HTTP 403.
 
@@ -47,6 +47,4 @@ El acceso no autorizado esta protegido mediante el middleware `auth` y el middle
 | GET | `/cliente/pedidos/{id}` | `cliente.pedidos.show` | `ClienteController@show` | Solo Cliente | Invitado: login. Admin: 403 |
 | GET | `/cliente/pedidos/{id}/comprobante` | `cliente.pedidos.comprobante` | `ClienteController@comprobante` | Solo Cliente | Invitado: login. Admin: 403 |
 | POST | `/cliente/pedidos/{id}/cancelar` | `cliente.pedidos.cancelar` | `ClienteController@cancelar` | Solo Cliente | Invitado: login. Admin: 403 |
-| GET | `/cliente/formulario` | `cliente.formulario` | `ClienteController@create` | Solo Cliente | Invitado: login. Admin: 403 |
-| POST | `/cliente/guardar` | `cliente.guardar` | `ClienteController@store` | Solo Cliente | Invitado: login. Admin: 403 |
 | GET | `/profile` | `profile.edit` | `ProfileController@edit` | Admin, Cliente | Invitado: login |

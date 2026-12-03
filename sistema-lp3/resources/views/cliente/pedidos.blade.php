@@ -8,8 +8,8 @@
                 <a href="{{ route('cliente.productos') }}" class="btn-secondary-custom text-xs">
                     Ver Catalogo
                 </a>
-                <a href="{{ route('cliente.formulario') }}" class="btn-primary-custom text-xs">
-                    Nuevo Pedido
+                <a href="{{ route('cliente.carrito') }}" class="btn-primary-custom text-xs">
+                    Ir al Carrito ({{ count(session('carrito', [])) }})
                 </a>
             </div>
         </div>
@@ -22,8 +22,8 @@
         @if ($pedidos->isEmpty())
             <div class="text-center py-8">
                 <p class="text-sm text-gray-500 mb-3">Aun no has registrado ningun pedido en el sistema.</p>
-                <a href="{{ route('cliente.formulario') }}" class="btn-primary-custom text-xs">
-                    Registrar mi primer pedido
+                <a href="{{ route('cliente.productos') }}" class="btn-primary-custom text-xs">
+                    Explorar Catalogo de Artesanias
                 </a>
             </div>
         @else

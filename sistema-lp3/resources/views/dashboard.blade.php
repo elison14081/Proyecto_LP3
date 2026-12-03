@@ -44,9 +44,6 @@
                     <a href="{{ route('cliente.pedidos') }}" class="btn-secondary-custom text-sm">
                         Mis Pedidos
                     </a>
-                    <a href="{{ route('cliente.formulario') }}" class="btn-secondary-custom text-sm">
-                        Solicitar Pedido Directo
-                    </a>
                 </div>
             </div>
         @endif

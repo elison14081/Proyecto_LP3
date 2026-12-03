@@ -76,7 +76,6 @@ La aplicacion estara disponible en `http://127.0.0.1:8000`.
   * `/cliente/productos`: Catalogo con filtro por categoria, busqueda por texto y agregado rapido al carrito.
   * `/cliente/carrito`: Carrito de compras en sesion, actualizacion de cantidades, metodo de pago y descuento transaccional de stock.
   * `/cliente/pedidos`: Historial personal de pedidos, vista de detalle, comprobante imprimible y cancelacion con restauracion de stock.
-  * `/cliente/formulario`: Formulario directo de pedido con validacion de stock y metodo de pago.
 
 ---
 

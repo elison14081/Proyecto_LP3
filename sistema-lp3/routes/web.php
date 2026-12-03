@@ -40,8 +40,6 @@ Route::middleware(['auth', 'role:cliente'])->prefix('cliente')->name('cliente.')
     Route::get('/pedidos/{id}', [ClienteController::class, 'show'])->name('pedidos.show');
     Route::get('/pedidos/{id}/comprobante', [ClienteController::class, 'comprobante'])->name('pedidos.comprobante');
     Route::post('/pedidos/{id}/cancelar', [ClienteController::class, 'cancelar'])->name('pedidos.cancelar');
-    Route::get('/formulario', [ClienteController::class, 'create'])->name('formulario');
-    Route::post('/guardar', [ClienteController::class, 'store'])->name('guardar');
 });
 
 Route::middleware('auth')->group(function () {

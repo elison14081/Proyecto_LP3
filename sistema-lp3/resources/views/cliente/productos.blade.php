@@ -4,14 +4,9 @@
             <h2 class="font-bold text-lg text-gray-800 leading-tight">
                 Catalogo de Artesanias
             </h2>
-            <div class="space-x-2">
-                <a href="{{ route('cliente.carrito') }}" class="btn-secondary-custom text-xs">
-                    Ver Carrito ({{ count(session('carrito', [])) }})
-                </a>
-                <a href="{{ route('cliente.formulario') }}" class="btn-primary-custom text-xs">
-                    Pedido Directo
-                </a>
-            </div>
+            <a href="{{ route('cliente.carrito') }}" class="btn-primary-custom text-xs">
+                Ver Carrito ({{ count(session('carrito', [])) }})
+            </a>
         </div>
     </x-slot>
 
@@ -76,14 +71,11 @@
                                         <form method="POST" action="{{ route('cliente.carrito.agregar') }}" class="inline-flex items-center space-x-1">
                                             @csrf
                                             <input type="hidden" name="producto_id" value="{{ $producto->id }}">
-                                            <input type="hidden" name="cantidad" value="1">
+                                            <input type="number" name="cantidad" value="1" min="1" max="{{ $producto->stock }}" class="w-14 text-xs border-gray-300 rounded p-1">
                                             <button type="submit" class="btn-primary-custom btn-sm-custom">
-                                                Agregar
+                                                Agregar al Carrito
                                             </button>
                                         </form>
-                                        <a href="{{ route('cliente.formulario', ['producto_id' => $producto->id]) }}" class="btn-secondary-custom btn-sm-custom">
-                                            Pedir
-                                        </a>
                                     @else
                                         <span class="px-2 py-0.5 text-xs rounded bg-red-100 text-red-700 border border-red-200">Sin stock</span>
                                     @endif
